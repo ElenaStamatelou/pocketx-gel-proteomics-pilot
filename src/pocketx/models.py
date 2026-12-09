@@ -228,15 +228,3 @@ def add_fdr(res, pcol="p_group", tag=""):
     res.loc[valid, f"p_fdr_all{tag}"] = multipletests(res.loc[valid, pcol], method="fdr_bh")[1]
     return res
 
-
-def add_bonferroni(res, pcol="p_group"):
-    """Add Bonferroni-adjusted p-values per visit (column p_bonferroni_visit)."""
-    res = res.copy()
-    res["p_bonferroni_visit"] = np.nan
-    valid = res[pcol].notna()
-    for tp in res["timepoint"].unique():
-        mask = (res["timepoint"] == tp) & valid
-        if mask.sum() > 0:
-            res.loc[mask, "p_bonferroni_visit"] = multipletests(
-                res.loc[mask, pcol], alpha=config.FDR_ALPHA, method="bonferroni")[1]
-    return res

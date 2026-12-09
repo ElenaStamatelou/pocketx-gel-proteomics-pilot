@@ -23,12 +23,12 @@ import pandas as pd
 
 import config
 from pocketx.data import load_olink_raw, load_proteomics, prepare_data_for_analysis
-from pocketx.models import add_bonferroni, add_fdr, fit_lmm_baseline_adjusted, refit_missing_p
+from pocketx.models import add_fdr, fit_lmm_baseline_adjusted, refit_missing_p
 from pocketx.plots import save_figure, volcano_lmm, volcano_qc_comparison
 
 OUT = config.RESULTS_DIR / "qc_sensitivity"
 COLUMNS = ["protein", "timepoint", "n_obs", "n_persons", "beta_group", "beta_group_ci_lower",
-           "beta_group_ci_upper", "p_group", "p_fdr_visit", "p_bonferroni_visit",
+           "beta_group_ci_upper", "p_group", "p_fdr_visit",
            "significant_fdr", "beta_baseline"]
 
 
@@ -48,13 +48,13 @@ def main():
     long_all = prepare_data_for_analysis(df)
     res_all = fit_lmm_baseline_adjusted(long_all)
     assert res_all["p_group"].notna().all()
-    res_all = add_bonferroni(add_fdr(res_all))
+    res_all = add_fdr(res_all)
 
     # Without QC-warning samples
     print("\n### WITHOUT QC-WARNING SAMPLES")
     long_noqc = prepare_data_for_analysis(df[~warn_in_data])
     res_noqc = refit_missing_p(fit_lmm_baseline_adjusted(long_noqc), long_noqc)
-    res_noqc = add_bonferroni(add_fdr(res_noqc))
+    res_noqc = add_fdr(res_noqc)
     print(f"FDR-significant: {int(res_all['significant_fdr'].sum())} (all) vs "
           f"{int(res_noqc['significant_fdr'].sum())} (without QC warnings)")
 

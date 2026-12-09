@@ -25,7 +25,7 @@ SCALE = 2
 
 
 def save_png(fig, name):
-    fig.update_layout(paper_bgcolor="white")
+    fig.update_layout(template="plotly_white", paper_bgcolor="white")
     fig.write_image(config.FIGURES_DIR / f"{name}.png", scale=SCALE)
 
 

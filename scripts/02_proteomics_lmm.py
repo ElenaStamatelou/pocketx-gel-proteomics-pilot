@@ -18,7 +18,7 @@ import numpy as np
 
 import config
 from pocketx.data import load_proteomics, prepare_data_for_analysis
-from pocketx.models import add_bonferroni, add_fdr, fit_lmm_baseline_adjusted
+from pocketx.models import add_fdr, fit_lmm_baseline_adjusted
 from pocketx.plots import save_figure, volcano_lmm
 
 TABLE4_COLUMNS = ["protein", "timepoint", "n_persons", "beta_group", "beta_group_ci_lower",
@@ -32,7 +32,7 @@ def main():
 
     results = fit_lmm_baseline_adjusted(df_long)
     assert results["p_group"].notna().all(), "some models returned no p-value"
-    results = add_bonferroni(add_fdr(results))
+    results = add_fdr(results)
     results.to_csv(config.RESULTS_DIR / "lmm_results.csv", index=False)
 
     print(f"FDR-significant (BH, per visit): {int(results['significant_fdr'].sum())}")

@@ -31,7 +31,7 @@ def main():
 
     clinical = load_clinical()
     change_df = calculate_change_scores(reshape_clinical_data(clinical))
-    smoking = clinical.set_index("Patient ID")[SMOKING_COLUMN].map(lambda v: f"Smoking status: {v}")
+    smoking = clinical.set_index("Patient ID")[SMOKING_COLUMN].map({0: "Non-smoker", 1: "Current smoker"})
 
     runs = {"proteins": dict(), "proteins_clinical": dict(change_df=change_df, include_clinical=True)}
     for name, kwargs in runs.items():
