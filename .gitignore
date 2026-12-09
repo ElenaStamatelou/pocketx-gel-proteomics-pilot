@@ -1,0 +1,11 @@
+# Participant data and generated results are never committed
+data/*
+!data/README.md
+results/
+*.xlsx
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
