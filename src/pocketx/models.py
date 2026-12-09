@@ -10,11 +10,10 @@ Two models are fitted for every protein at every post-treatment visit (T1, T2, T
 2. Paired-difference regression (small-sample check)
        d_Tx ~ d_T0     with d = NPX(gel site) - NPX(placebo site) in the same patient
    The intercept is the gel effect adjusted for the baseline difference
-   (OLS t-test with n - 2 df), plus an exact sign-flip permutation test.
+   (OLS t-test with n - 2 df).
 
 p-values are adjusted with Benjamini-Hochberg FDR per visit and across all visits.
 """
-import itertools
 import warnings
 
 import numpy as np
@@ -158,15 +157,14 @@ def refit_missing_p(res, df_long, verbose=True):
 
 
 # ---------------------------------------------------------------------------
-# Paired-difference regression + exact sign-flip permutation
+# Paired-difference regression
 # ---------------------------------------------------------------------------
 def fit_paired_difference(df_long):
     """Paired-difference regression d_Tx ~ d_T0 for every protein and visit.
 
     d = NPX(Gel) - NPX(Placebo) in the same patient (the two sites of one mouth).
     The intercept is the gel effect adjusted for the baseline difference.
-    p_group is the OLS t-test (n - 2 df); p_perm is an exact sign-flip permutation
-    test (all 2^n sign flips) of the intercept. Visits with fewer than 4 pairs are skipped.
+    p_group is the OLS t-test (n - 2 df). Visits with fewer than 4 pairs are skipped.
     """
     wide = df_long.pivot_table(index=["Protein", "personID", "tp"], columns="group",
                                values="NPX", aggfunc="mean").reset_index()
@@ -182,21 +180,12 @@ def fit_paired_difference(df_long):
         fit = smf.ols("d ~ d_T0", data=m).fit()
         ci = fit.conf_int()
 
-        # Exact sign-flip permutation: swapping which site is "gel" flips d and d_T0
-        y, x = m["d"].to_numpy(), m["d_T0"].to_numpy()
-        signs = np.array(list(itertools.product([1, -1], repeat=n)))   # 2^n x n
-        Y, Xd = signs * y, signs * x
-        xm, ym = Xd.mean(1, keepdims=True), Y.mean(1, keepdims=True)
-        slope = ((Xd - xm) * (Y - ym)).sum(1) / ((Xd - xm) ** 2).sum(1)
-        intercepts = ym[:, 0] - slope * xm[:, 0]
-        observed = fit.params["Intercept"]
-        p_perm = np.mean(np.abs(intercepts) >= abs(observed) - 1e-12)
 
         rows.append(dict(protein=prot, timepoint=tp, n_pairs=n,
                          beta_group=fit.params["Intercept"],
                          beta_group_ci_lower=ci.loc["Intercept", 0],
                          beta_group_ci_upper=ci.loc["Intercept", 1],
-                         p_group=fit.pvalues["Intercept"], p_perm=p_perm,
+                         p_group=fit.pvalues["Intercept"],
                          beta_baseline=fit.params["d_T0"]))
     return pd.DataFrame(rows)
 

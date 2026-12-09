@@ -82,9 +82,8 @@ depended on the model and on how the multiple-testing correction was defined.**
   p<sub>FDR</sub> < 0.05), so the primary result was not driven by low-quality samples.
 - *Small-sample analysis accounting for the pairing.* Within-patient differences (gel − placebo) at each visit were
   regressed on the corresponding baseline difference by ordinary least squares, with a t-test on n − 2 degrees of
-  freedom (n = 9–10 patients); an exact sign-flip permutation test over all 2ⁿ label swaps gave p-values without
-  a normality assumption. The effect estimates for the six proteins were nearly identical to those of the mixed model
-  (β = 0.55–0.92), with unadjusted p = 0.005–0.021 (permutation p = 0.012–0.051), but none remained significant after
+  freedom (n = 8–10 patients). The effect estimates for the six proteins were nearly identical to those of the mixed model
+  (β = 0.55–0.92), with unadjusted p = 0.005–0.021, but none remained significant after
   FDR correction (p<sub>FDR</sub> = 0.25–0.32).
 - *FDR controlled across all visits (276 tests).* With the mixed model, SCF at T2 remained significant
   (p<sub>FDR</sub> = 0.003); with the paired-difference regression, no protein did.
@@ -100,7 +99,7 @@ data/README.md            input files required (data are not included)
 src/pocketx/              analysis functions
     data.py                 loading and reshaping of the Olink data
     detection.py            protein detection (limit of detection, missing frequency)
-    models.py               linear mixed model, paired-difference regression, sign-flip permutation, FDR
+    models.py               linear mixed model, paired-difference regression, FDR
     clinical.py             clinical outcomes (change scores, paired tests)
     plots.py                volcano plots, box plots, clinical figures
 scripts/                  one script per analysis
@@ -115,7 +114,7 @@ figures/                  figures shown in this README
 | `03_significant_protein_boxplots.py` | NPX values of the FDR-significant proteins | Figure 3 |
 | `04_clinical_outcomes.py` | Change in PPD, CAL and BI from T0 to T3; paired t-test or Wilcoxon signed-rank test, chosen by a Shapiro–Wilk test of the paired differences | Table 3 |
 | `05_sensitivity_qc_warnings.py` | Primary analysis repeated without samples flagged by Olink sample QC | Supplementary material |
-| `06_paired_difference.py` | Paired-difference regression and exact sign-flip permutation; BH-FDR per visit and across all visits, for both models | Supplementary material |
+| `06_paired_difference.py` | Paired-difference regression; BH-FDR per visit and across all visits, for both models | Supplementary material |
 | `make_readme_figures.py` | Figures in `figures/` | – |
 
 ## Reproducing the analyses

@@ -3,8 +3,8 @@
 Compares, for each protein (92) and post-treatment visit (T1, T2, T3):
   1. the manuscript's linear mixed model  NPX ~ Group + NPX_T0 + (1 | patient)  (Wald z-test)
   2. a paired-difference regression  d ~ d_T0  (OLS t-test, n - 2 df), with
-     d = NPX(gel site) - NPX(placebo site) in the same patient, plus an exact
-     sign-flip permutation test of the intercept (the gel effect).
+     d = NPX(gel site) - NPX(placebo site) in the same patient; the intercept is
+     the gel effect adjusted for the baseline difference.
 BH-FDR is applied per visit (92 tests) and across all visits (276 tests), giving four
 volcano rows: A = LMM per visit (as in the manuscript), B = paired per visit,
 C = LMM across visits, D = paired across visits.
@@ -65,7 +65,6 @@ def excel_table(lmm, paired):
         "Paired: 95% CI lower": top.beta_group_ci_lower_pair.round(2),
         "Paired: 95% CI upper": top.beta_group_ci_upper_pair.round(2),
         "Paired: p (t-test)": top.p_group_pair,
-        "Paired: p (permutation)": top.p_perm,
         "Paired: p FDR per visit": top.p_fdr_visit_pair,
         "Paired: p FDR all visits": top.p_fdr_all_pair,
     })
@@ -98,7 +97,7 @@ def main():
     paired = fit_paired_difference(df_long)
 
     lmm = add_fdr(lmm[LMM_COLUMNS])
-    paired = add_fdr(add_fdr(paired), "p_perm", "_perm")
+    paired = add_fdr(paired)
     lmm.to_csv(OUT / "lmm_results.csv", index=False)
     paired.to_csv(OUT / "paired_difference_results.csv", index=False)
 

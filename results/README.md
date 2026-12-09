@@ -19,7 +19,7 @@ data are included. All files are produced by the scripts in `scripts/`.
 | `qc_sensitivity/lmm_without_qc_warnings.csv` | Linear mixed model without the samples flagged by Olink sample QC | `05_sensitivity_qc_warnings.py` |
 | `qc_sensitivity/comparison_with_vs_without_qc.csv` | Side-by-side estimates with and without the QC-flagged samples | `05_sensitivity_qc_warnings.py` |
 | `qc_sensitivity/volcano_comparison_with_vs_without_qc.html` | Interactive volcano plot of both analyses | `05_sensitivity_qc_warnings.py` |
-| `paired_difference/paired_difference_results.csv` | Paired-difference regression and exact sign-flip permutation, all 92 proteins × 3 visits | `06_paired_difference.py` |
+| `paired_difference/paired_difference_results.csv` | Paired-difference regression, all 92 proteins × 3 visits | `06_paired_difference.py` |
 | `paired_difference/proteins_raw_p_below_0.01.xlsx` | Proteins with unadjusted p < 0.01 in either model, both models side by side | `06_paired_difference.py` |
 | `paired_difference/volcano_lmm_vs_paired_difference.html` | Interactive volcano plots: both models, FDR per visit and across all visits | `06_paired_difference.py` |
 
@@ -35,11 +35,9 @@ data are included. All files are produced by the scripts in `scripts/`.
 | `p_group` | Unadjusted p-value of `beta_group` (Wald z-test for the mixed model, t-test for the paired model) |
 | `beta_baseline`, `p_baseline` | Coefficient of the baseline term (NPX at T0, or the T0 gel − placebo difference) and its p-value |
 | `random_intercept_var` | Estimated between-patient variance (mixed model) |
-| `p_perm` | Exact sign-flip permutation p-value (paired model) |
 | `p_fdr_visit` | Benjamini–Hochberg adjusted p-value across the 92 proteins of the same visit |
 | `p_fdr_all` | Benjamini–Hochberg adjusted p-value across all 276 tests (92 proteins × 3 visits) |
 | `significant_fdr` | `p_fdr_visit` < 0.05 |
-| `p_fdr_visit_perm`, `p_fdr_all_perm`, `significant_fdr_perm` | As above, applied to `p_perm` |
 | `reference_group`, `comparison_group` | Placebo (reference) and Gel |
 | suffix `_all` / `_noqc` | In `comparison_with_vs_without_qc.csv`: all samples / without QC-flagged samples |
 | `logp_*`, `col_*` | Plotting helpers in `comparison_with_vs_without_qc.csv` (−log10 p; point colour) |
