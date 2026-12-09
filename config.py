@@ -11,9 +11,9 @@ RESULTS_DIR = REPO_ROOT / "results"
 FIGURES_DIR = REPO_ROOT / "figures"
 
 # Input files inside DATA_DIR
-SAMPLE_FILE = "Arcadia samples.xlsx"                     # sample sheet: tube -> patient, visit, group
-OLINK_FILE = "IV-ACTA_Extended_2025-11-12.xlsx"          # Olink Inflammation panel export (long format)
-CLINICAL_FILE = "PocketX_Demographics_Elena.xlsx"        # demographics and clinical measurements
+SAMPLE_FILE = "sample_sheet.xlsx"      # sample sheet: tube -> patient, visit, group
+OLINK_FILE = "olink_npx.xlsx"          # Olink Target 96 Inflammation export (long format)
+CLINICAL_FILE = "clinical.xlsx"        # demographics and clinical measurements
 
 # Study design
 BASELINE = "T0"
