@@ -29,14 +29,6 @@ baseline value.
 
 ![Volcano plots, linear mixed model](figures/volcano_lmm.png)
 
-**Small-sample check: paired-difference regression.**
-`(NPX_gel − NPX_placebo) ~ (NPX_gel − NPX_placebo at T0)`, ordinary least squares with a t-test on n − 2 degrees of
-freedom, Benjamini–Hochberg FDR per visit. Subtracting the two sites of one patient removes the patient effect
-exactly. The intercept is the gel effect adjusted for the baseline difference. An exact sign-flip permutation test
-(all 2ⁿ swaps of the gel and placebo labels within patients) gives a p-value that does not assume normality.
-
-![Volcano plots, paired-difference regression](figures/volcano_paired.png)
-
 **Proteins that were FDR-significant at T2 in the linear mixed model (Figure 3).**
 
 ![Box plots of the significant proteins](figures/boxplots_significant_proteins.png)
