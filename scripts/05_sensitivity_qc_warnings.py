@@ -14,7 +14,7 @@ Outputs: results/qc_sensitivity/lmm_all_samples.csv
          results/qc_sensitivity/volcano_without_qc_warnings.png / .html
          results/qc_sensitivity/volcano_comparison_with_vs_without_qc.png / .html
 
-Run from the repository root:  python scripts/06_sensitivity_qc_warnings.py
+Run from the repository root:  python scripts/05_sensitivity_qc_warnings.py
 """
 import _paths  # noqa: F401  (makes config and pocketx importable)
 

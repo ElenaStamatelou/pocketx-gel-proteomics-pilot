@@ -17,7 +17,7 @@ Outputs: results/small_sample/lmm_results.csv
          results/small_sample/small_sample_analysis.html      (the four volcano rows)
          results/small_sample/volcano_<A|B|C|D>.png
 
-Run from the repository root:  python scripts/07_small_sample_check.py
+Run from the repository root:  python scripts/06_small_sample_check.py
 """
 import _paths  # noqa: F401  (makes config and pocketx importable)
 

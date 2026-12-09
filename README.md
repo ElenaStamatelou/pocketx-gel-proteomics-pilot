@@ -47,7 +47,6 @@ src/pocketx/              analysis functions
     detection.py            protein detection (limit of detection, missing frequency)
     models.py               linear mixed model, paired-difference regression, sign-flip permutation, FDR
     clinical.py             clinical outcomes (change scores, paired tests)
-    pca.py                  exploratory principal component analysis
     plots.py                volcano plots, box plots, clinical figures
 scripts/                  one script per analysis, run in this order
 figures/                  the figures shown in this README
@@ -59,9 +58,8 @@ figures/                  the figures shown in this README
 | `02_proteomics_lmm.py` | Linear mixed model per protein and visit, BH-FDR per visit | Figure 2, Table 4 |
 | `03_significant_protein_boxplots.py` | Box plots of the FDR-significant proteins | Figure 3 |
 | `04_clinical_outcomes.py` | Change in PPD, CAL and BI from T0 to T3; paired t-test or Wilcoxon signed-rank test (normality of the differences checked with Shapiro–Wilk) | Table 3 |
-| `05_pca_smoking.py` | Exploratory PCA of proteomic and clinical data, coloured by smoking status and by treatment | Results (smoking) |
-| `06_sensitivity_qc_warnings.py` | Linear mixed model repeated without the samples flagged by Olink sample QC | Sensitivity analysis |
-| `07_small_sample_check.py` | Paired-difference regression and exact sign-flip permutation; BH-FDR per visit and across all visits | Small-sample check |
+| `05_sensitivity_qc_warnings.py` | Linear mixed model repeated without the samples flagged by Olink sample QC | Supplementary material |
+| `06_small_sample_check.py` | Small-sample check: paired-difference regression (t-test) and exact sign-flip permutation; BH-FDR per visit and across all visits, for both models | Supplementary material |
 | `make_readme_figures.py` | Writes the figures in `figures/` | – |
 
 ## How to run
