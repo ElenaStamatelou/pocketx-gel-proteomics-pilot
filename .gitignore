@@ -1,9 +1,27 @@
-# Participant data and generated results are never committed
+# Participant data are never committed
 data/*
 !data/README.md
-results/
 *.xlsx
 *.csv
+
+# Results: only summary-level tables (one row per protein or per outcome) are published.
+# Figures that show individual samples (box plots, clinical and detection plots) stay local.
+results/*
+!results/README.md
+!results/lmm_results.csv
+!results/table3_clinical_outcomes.csv
+!results/table4_significant.csv
+!results/protein_detection_table.csv
+!results/qc_sensitivity/
+results/qc_sensitivity/*
+!results/qc_sensitivity/lmm_without_qc_warnings.csv
+!results/qc_sensitivity/comparison_with_vs_without_qc.csv
+!results/qc_sensitivity/volcano_comparison_with_vs_without_qc.html
+!results/small_sample/
+results/small_sample/*
+!results/small_sample/paired_difference_results.csv
+!results/small_sample/proteins_raw_p_below_0.01.xlsx
+!results/small_sample/small_sample_analysis.html
 
 # Python
 __pycache__/

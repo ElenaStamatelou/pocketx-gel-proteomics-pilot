@@ -1,0 +1,11 @@
+Measure,Outcome,Test,Normal,PocketX,Placebo,Diff (PX-PL),p-value,Sig
+PPD,Change (T0-T3),Paired T-test,Yes,3.22 (0.67),2.11 (1.05),1.11,0.04,*
+CAL,Change (T0-T3),Paired T-test,Yes,2.67 (1.58),1.33 (1.41),1.33,0.065,ns
+PPD,% Change,Paired T-test,Yes,43.8% (8.1),31.1% (16.4),12.7%,0.092,ns
+CAL,% Change,Paired T-test,Yes,34.3% (20.5),19.9% (21.9),14.4%,0.133,ns
+BOP,Change: Improved by 2,Wilcoxon,N/A,5 (55.6%),5 (55.6%),,1.0,ns
+BOP,Change: Improved by 1,,N/A,3 (33.3%),3 (33.3%),,,
+BOP,Change: No change,,N/A,1 (11.1%),1 (11.1%),,,
+BOP,% Change: 100%,Wilcoxon,N/A,6 (66.7%),6 (66.7%),,1.0,ns
+BOP,% Change: 50-99%,,N/A,2 (22.2%),2 (22.2%),,,
+BOP,% Change: 0%,,N/A,1 (11.1%),1 (11.1%),,,
