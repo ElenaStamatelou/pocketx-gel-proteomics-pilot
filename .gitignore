@@ -17,11 +17,11 @@ results/qc_sensitivity/*
 !results/qc_sensitivity/lmm_without_qc_warnings.csv
 !results/qc_sensitivity/comparison_with_vs_without_qc.csv
 !results/qc_sensitivity/volcano_comparison_with_vs_without_qc.html
-!results/small_sample/
-results/small_sample/*
-!results/small_sample/paired_difference_results.csv
-!results/small_sample/proteins_raw_p_below_0.01.xlsx
-!results/small_sample/small_sample_analysis.html
+!results/paired_difference/
+results/paired_difference/*
+!results/paired_difference/paired_difference_results.csv
+!results/paired_difference/proteins_raw_p_below_0.01.xlsx
+!results/paired_difference/volcano_lmm_vs_paired_difference.html
 
 # Python
 __pycache__/

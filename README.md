@@ -115,7 +115,7 @@ figures/                  figures shown in this README
 | `03_significant_protein_boxplots.py` | NPX values of the FDR-significant proteins | Figure 3 |
 | `04_clinical_outcomes.py` | Change in PPD, CAL and BI from T0 to T3; paired t-test or Wilcoxon signed-rank test, chosen by a Shapiro–Wilk test of the paired differences | Table 3 |
 | `05_sensitivity_qc_warnings.py` | Primary analysis repeated without samples flagged by Olink sample QC | Supplementary material |
-| `06_small_sample_check.py` | Paired-difference regression and exact sign-flip permutation; BH-FDR per visit and across all visits, for both models | Supplementary material |
+| `06_paired_difference.py` | Paired-difference regression and exact sign-flip permutation; BH-FDR per visit and across all visits, for both models | Supplementary material |
 | `make_readme_figures.py` | Figures in `figures/` | – |
 
 ## Reproducing the analyses

@@ -19,9 +19,9 @@ data are included. All files are produced by the scripts in `scripts/`.
 | `qc_sensitivity/lmm_without_qc_warnings.csv` | Linear mixed model without the samples flagged by Olink sample QC | `05_sensitivity_qc_warnings.py` |
 | `qc_sensitivity/comparison_with_vs_without_qc.csv` | Side-by-side estimates with and without the QC-flagged samples | `05_sensitivity_qc_warnings.py` |
 | `qc_sensitivity/volcano_comparison_with_vs_without_qc.html` | Interactive volcano plot of both analyses | `05_sensitivity_qc_warnings.py` |
-| `small_sample/paired_difference_results.csv` | Paired-difference regression and exact sign-flip permutation, all 92 proteins × 3 visits | `06_small_sample_check.py` |
-| `small_sample/proteins_raw_p_below_0.01.xlsx` | Proteins with unadjusted p < 0.01 in either model, both models side by side | `06_small_sample_check.py` |
-| `small_sample/small_sample_analysis.html` | Interactive volcano plots: both models, FDR per visit and across all visits | `06_small_sample_check.py` |
+| `paired_difference/paired_difference_results.csv` | Paired-difference regression and exact sign-flip permutation, all 92 proteins × 3 visits | `06_paired_difference.py` |
+| `paired_difference/proteins_raw_p_below_0.01.xlsx` | Proteins with unadjusted p < 0.01 in either model, both models side by side | `06_paired_difference.py` |
+| `paired_difference/volcano_lmm_vs_paired_difference.html` | Interactive volcano plots: both models, FDR per visit and across all visits | `06_paired_difference.py` |
 
 ## Column definitions
 

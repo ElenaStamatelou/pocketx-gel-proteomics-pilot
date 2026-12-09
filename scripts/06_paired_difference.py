@@ -11,13 +11,13 @@ C = LMM across visits, D = paired across visits.
 
 Manuscript: small-sample check (revision).
 Inputs : Olink export and sample sheet (see data/README.md).
-Outputs: results/small_sample/lmm_results.csv
-         results/small_sample/paired_difference_results.csv
-         results/small_sample/proteins_raw_p_below_0.01.xlsx  (proteins with raw p < 0.01 in either model)
-         results/small_sample/small_sample_analysis.html      (the four volcano rows)
-         results/small_sample/volcano_<A|B|C|D>.png
+Outputs: results/paired_difference/lmm_results.csv
+         results/paired_difference/paired_difference_results.csv
+         results/paired_difference/proteins_raw_p_below_0.01.xlsx  (proteins with raw p < 0.01 in either model)
+         results/paired_difference/volcano_lmm_vs_paired_difference.html      (the four volcano rows)
+         results/paired_difference/volcano_<A|B|C|D>.png
 
-Run from the repository root:  python scripts/06_small_sample_check.py
+Run from the repository root:  python scripts/06_paired_difference.py
 """
 import _paths  # noqa: F401  (makes config and pocketx importable)
 
@@ -29,7 +29,7 @@ from pocketx.data import load_proteomics, prepare_data_for_analysis
 from pocketx.models import add_fdr, fit_lmm_baseline_adjusted, fit_paired_difference
 from pocketx.plots import save_figure, volcano_row
 
-OUT = config.RESULTS_DIR / "small_sample"
+OUT = config.RESULTS_DIR / "paired_difference"
 LMM_NAME = "Linear mixed model: NPX ~ Group + NPX_T0 + (1 | patient), Wald z-test"
 PAIR_NAME = "Paired-difference regression: (Gel \u2212 Placebo) ~ (Gel \u2212 Placebo at T0), t-test (n \u2212 2 df)"
 FDR_VISIT = "BH-FDR per visit (92 tests per visit)"
@@ -137,7 +137,7 @@ h1{{font-size:20px}}</style></head><body>
 title. Axes are the same in all rows. Hover over a point for &beta;, 95% CI and p-values.</p>
 {plots}
 </body></html>"""
-    (OUT / "small_sample_analysis.html").write_text(page, encoding="utf-8")
+    (OUT / "volcano_lmm_vs_paired_difference.html").write_text(page, encoding="utf-8")
     print(f"Saved to {OUT}")
 
 
